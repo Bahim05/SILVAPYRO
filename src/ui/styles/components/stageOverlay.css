@@ -1,0 +1,258 @@
+/* HTML overlays on the 3D stage. Left column: scenario note (top) and inspector card
+   (bottom, shrinks to the space left). Toolbar bottom right. Wrappers let clicks through
+   to the 3D; only the cards themselves catch the pointer. */
+.stage-ui {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.note,
+.insp,
+.stools {
+  pointer-events: auto;
+}
+
+.stage-ui--left {
+  top: var(--sp-4);
+  bottom: var(--sp-4);
+  left: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.stage-ui__insp {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+}
+
+.insp {
+  width: 360px;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.insp.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.insp__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.insp__name {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+
+.insp__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: -4px -8px 0 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.insp__close:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.insp__fn {
+  margin-top: var(--sp-2);
+}
+
+.insp__live {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+  margin: var(--sp-4) 0 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}
+
+.insp__cell dt {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+
+.insp__cell dd {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+
+.insp__flag {
+  display: block;
+  margin-top: 2px;
+  color: var(--darurat-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+}
+
+.insp__muted {
+  margin-top: var(--sp-4);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.insp__facts {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-3);
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-sm);
+}
+
+.insp__facts dt {
+  color: var(--ink-2);
+  font-weight: var(--fw-medium);
+}
+
+.insp__facts dd {
+  margin: 0;
+}
+
+.insp__facts ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.stage-ui--tools {
+  right: var(--sp-4);
+  bottom: var(--sp-4);
+}
+
+.stools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+}
+
+.stools__slider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.stools__slider input {
+  width: 140px;
+}
+
+.stage-ui--tools {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-2);
+}
+
+.stools__keys {
+  display: flex;
+  gap: var(--sp-4);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* The recording does not need the hint. */
+.app.is-presenting .stools__keys {
+  display: none;
+}
+
+/* ESP32 header diagram in the inspector: two rows of pin squares. */
+.insp__pins {
+  grid-column: 1 / -1;
+}
+
+.pins {
+  margin: 0;
+}
+
+.pins figcaption {
+  margin-bottom: var(--sp-1);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.pins__board {
+  display: grid;
+  gap: 3px;
+  padding: var(--sp-2);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+}
+
+.pins__row {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pins__pin {
+  display: grid;
+  place-items: center;
+  height: 20px;
+  border: 1px solid rgb(248 241 231 / 0.25);
+  border-radius: 3px;
+  color: rgb(248 241 231 / 0.55);
+  font: var(--fw-medium) var(--fs-xs) / 1 var(--font-mono);
+}
+
+.pins__pin.is-used {
+  border-color: var(--on-header-2);
+  color: var(--on-header-2);
+}
+
+.pins__pin.is-mine {
+  border-color: var(--siaga);
+  background: var(--siaga);
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+}
+
+.pins__legend {
+  margin: var(--sp-2) 0 0;
+  padding-left: 1.1em;
+  font-size: var(--fs-sm);
+}

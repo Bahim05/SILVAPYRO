@@ -1,0 +1,133 @@
+/*
+ * Design tokens: the ONLY place for colors, type, spacing, radii, shadows and sizes.
+ * Mirrors DESIGN.md. scene/palette.js reads the color tokens from here, so 3D
+ * materials and HTML share one source.
+ *
+ * Palette: earth tones from the user's reference (Blanket, Autumn Fern, Oak,
+ * Khaki Moss, Mushroom, Kimber), plus status colors that must stay distinct.
+ */
+:root {
+  /* Ground and ink */
+  --paper: #f8f1e7; /* page, drawer panels: Blanket lifted toward white */
+  --paper-2: #ece3d4; /* side panels: between Blanket and Mushroom */
+  --paper-3: #e0d4c1; /* hover / pressed on paper-2 */
+  --blanket: #f2e0cf;
+  --mushroom: #d4c7b4;
+  --ink: #2d2d23; /* Kimber, 12.4:1 on paper */
+  --ink-2: #5e5a4a; /* 6.2:1 on paper, 5.4:1 on paper-2 */
+  --line: #d4c7b4; /* Mushroom hairlines */
+  --line-strong: #b8a88f;
+  --well: rgb(94 90 74 / 0.07); /* recessed surface for empty areas */
+
+  /* Shell bands */
+  --header-band: #854628; /* Autumn Fern header band */
+  --on-header: #f2e0cf; /* 5.6:1 */
+  --on-header-2: #f0d9b8; /* 5.3:1, simulation label and stamp details */
+  --khaki: #7c7458; /* Khaki Moss, tab band only */
+  --on-khaki: #ffffff; /* 4.7:1 */
+
+  /* Accent: Autumn Fern. Selection, active item, focus ring. */
+  --accent: #854628; /* 6.5:1 on paper, 5.7:1 on paper-2 */
+  --accent-tint: #ead6c8;
+  --accent-strong: #6e3a21; /* pressed / hover on accent fills */
+
+  /* Peat world (3D) */
+  --peat: #5a3a26;
+  --peat-dry: #b48954; /* Oak. Fill only, never text */
+  --oak: #b48954;
+
+  /* Status. *-ink are the text-safe versions (>= 4.8:1 on paper-2). */
+  --aman: #556338;
+  --aman-ink: #556338;
+  --aman-tint: #e1e3cf;
+  --siaga: #d99a2b;
+  --siaga-ink: #86570f;
+  --siaga-tint: #f3e1bc;
+  --darurat: #c8402a;
+  --darurat-ink: #a3311c;
+  --darurat-tint: #f2d3c8;
+
+  /* Moisture, water table, LoRa */
+  --water: #3f7389;
+  --water-ink: #2f6178;
+
+  /* 3D only */
+  --ember-glow: #ff8a3d;
+  --sky-top: #ece6da;
+  --sky-bottom: #f8f1e7;
+  --litter: #4b3b2b; /* leaf litter on the peat surface */
+  --grass: #6f7a45; /* low ferns and grass tufts */
+  --fern: #8c8a5a;
+  --metal: #a39e90; /* galvanised pole and brackets */
+  --steel: #c9c5ba; /* stainless stake and probe sleeves */
+  --plastic: #e3ded2; /* IP65 enclosure */
+  --shield-white: #f6f3ec; /* radiation shield plates */
+  --pcb: #2f4a3c; /* circuit boards */
+  --solar-cell: #2f3a43;
+  --cable: #3a3830;
+
+  /* Type: one family. Next for UI, Mono for every measured number and specimen labels. */
+  --font-ui: 'Atkinson Hyperlegible Next Variable', system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, Consolas, monospace;
+  --root-size: 15px;
+  --root-size-present: 18px;
+  --fs-xs: 0.8rem; /* 12 px, smallest annotations */
+  --fs-sm: 0.8667rem; /* 13 px, secondary, specimen labels */
+  --fs-md: 1rem; /* 15 px, body */
+  --fs-lg: 1.2rem; /* 18 px, panel titles */
+  --fs-xl: 1.4667rem; /* 22 px, live numbers */
+  --fs-2xl: 1.8667rem; /* 28 px, headline number */
+  --fw-regular: 400;
+  --fw-medium: 560;
+  --fw-bold: 700;
+  --lh-tight: 1.2;
+  --lh-body: 1.45;
+  --tracking-label: 0.12em;
+
+  /* Spacing (4 px base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Shape and depth */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --border: 1px solid var(--line);
+  --shadow-1: 0 1px 2px rgb(45 45 35 / 0.08), 0 2px 6px rgb(45 45 35 / 0.06);
+  --shadow-2: 0 2px 4px rgb(45 45 35 / 0.08), 0 8px 20px rgb(45 45 35 / 0.12);
+  /* Paper gap keeps the ring visible on dark bands and light panels alike. */
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-camera: 1000ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout (1920 x 1080 target) */
+  --h-header: 52px;
+  --w-left: 260px;
+  --w-right: 360px;
+  --w-right-present: 420px; /* presentation mode: larger type needs a wider status column */
+  --h-bottom: 260px;
+  --h-tabs: 40px;
+}
+
+/* Smaller laptop screens (1366 x 768, 1440 x 900): same layout, scaled down so the side
+   columns and the bottom tabs still leave the 3D stage room. */
+@media (max-width: 1500px), (max-height: 860px) {
+  :root {
+    --root-size: 13px;
+    --root-size-present: 15px;
+    --h-header: 46px;
+    --w-left: 220px;
+    --w-right: 310px;
+    --w-right-present: 350px;
+    --h-bottom: 210px;
+    --h-tabs: 36px;
+  }
+}

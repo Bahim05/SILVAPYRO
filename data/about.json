@@ -1,0 +1,47 @@
+{
+  "_note": "Teks overlay Tentang (F-12).",
+  "title": "Tentang SILVAPYRO",
+  "subtitle": "Sistem Deteksi Dini Kebakaran Bawah Permukaan Lahan Gambut Berbasis TinyML dan LoRa",
+  "sections": [
+    {
+      "heading": "Masalah",
+      "paragraphs": [
+        "Gambut yang dikeringkan lewat saluran drainase bisa membara di bawah permukaan tanpa nyala api. Bara bersuhu sekitar 500 sampai 700 °C merambat pelan, sekitar 1 sampai 5 cm per jam, dan bisa hidup berhari-hari.",
+        "Dari atas lahan tampak aman, sehingga satelit dan kamera sering baru menangkap panas setelah api muncul di permukaan."
+      ]
+    },
+    {
+      "heading": "Solusi",
+      "paragraphs": [
+        "Node sensor murah yang ditancapkan ke gambut mengukur suhu tanah di 10 cm dan 30 cm, termokopel untuk suhu tinggi, kadar air gambut, CO dekat permukaan, serta suhu dan kelembapan udara. ESP32 menjalankan Random Forest (TinyML), menghitung PDI dan FHI, lalu mengirim hasil ringkas lewat LoRa ke gateway di kantor desa."
+      ]
+    },
+    {
+      "heading": "Pembeda",
+      "list": [
+        "Sensing dari dalam tanah ditambah kadar air gambut, bukan hanya udara.",
+        "Random Forest 4 kelas yang membedakan bara dari asap lain, dibandingkan langsung dengan threshold biasa.",
+        "PDI dan FHI yang mengatur status sekaligus duty cycle node, sehingga hemat daya saat aman dan cepat melapor saat darurat."
+      ]
+    }
+  ],
+  "team": {
+    "heading": "Tim",
+    "lines": [
+      "Kelompok 18, Kelas D, Departemen Informatika, Fakultas Sains dan Matematika, Universitas Diponegoro, 2026",
+      "Mata kuliah Internet of Things. Dosen pengampu: Henri Tantyoko, S.Kom., M.Kom."
+    ],
+    "members": [
+      "Axel Anggian Hamonangan Purba (24060124140127)",
+      "Ibrahim Naufaltsaqif Handoko (24060125120042)",
+      "Rifki Amirul Majid (24060125140157)"
+    ]
+  },
+  "disclaimer": {
+    "heading": "Tentang data di simulator ini",
+    "paragraphs": [
+      "Simulator ini memakai data sintetis. Semua angka dibangkitkan dari model fisika sederhana untuk menunjukkan cara kerja SILVAPYRO, bukan hasil uji lapangan atau uji kotak gambut.",
+      "Belum ada purwarupa fisik yang selesai. Random Forest di simulator dilatih dari data sintetis yang dibangkitkan oleh skrip simulator sendiri, sehingga akurasinya bukan akurasi di lapangan. Bobot FHI dan nilai ambang adalah nilai awal yang akan dikalibrasi dari data kotak uji."
+    ]
+  }
+}

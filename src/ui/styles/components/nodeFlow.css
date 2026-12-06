@@ -1,0 +1,117 @@
+/* Node wake cycle: a row of steps joined by arrows, a return path from the last step back to
+   "Tidur", and the cycle facts underneath. The lit step is filled with the accent. */
+.flow {
+  --flow-gap: 22px;
+}
+
+.flow__row {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--flow-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow__step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-height: 84px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+/* Arrow from the previous step: a short shaft and a triangular head. */
+.flow__step + .flow__step::before,
+.flow__step + .flow__step::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+}
+
+.flow__step + .flow__step::before {
+  left: calc(-1 * var(--flow-gap) + 4px);
+  width: calc(var(--flow-gap) - 10px);
+  height: 1.5px;
+  background: var(--ink-2);
+}
+
+.flow__step + .flow__step::after {
+  left: -7px;
+  border: 4px solid transparent;
+  border-left: 5px solid var(--ink-2);
+  transform: translateY(-50%);
+  margin-top: 0.75px;
+}
+
+.flow__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.flow__detail {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  white-space: pre-line;
+}
+
+.flow__step.is-done {
+  border-color: var(--accent);
+}
+
+.flow__step.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.flow__step.is-active .flow__detail {
+  color: var(--accent-tint);
+}
+
+/* Return path: from under the last step back to under the first, arrowhead pointing up. */
+.flow__return {
+  position: relative;
+  height: 14px;
+  margin: 0 calc((100% - 8 * var(--flow-gap)) / 18);
+  border: 1.5px solid var(--ink-2);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+.flow__tip {
+  position: absolute;
+  top: -9px;
+  left: -9.25px;
+  color: var(--ink-2);
+  line-height: 0;
+}
+
+.flow__facts {
+  display: flex;
+  gap: var(--sp-8);
+  margin: var(--sp-3) 0 0;
+}
+
+.flow__facts dt {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+
+.flow__facts dd {
+  margin: 0;
+  font-weight: var(--fw-bold);
+}
+
+.flow__facts .is-on {
+  color: var(--aman-ink);
+}

@@ -1,0 +1,92 @@
+/* About overlay: a paper sheet over a dimmed app, two columns. */
+.about {
+  width: min(960px, calc(100vw - 64px));
+  max-height: calc(100vh - 96px);
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+
+.about::backdrop {
+  background: rgb(45 45 35 / 0.45);
+}
+
+.about[open] {
+  display: flex;
+  flex-direction: column;
+  animation: about-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes about-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.about__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--sp-6) var(--sp-4);
+  border-bottom: var(--border);
+}
+
+.about__title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+}
+
+.about__sub {
+  margin-top: var(--sp-1);
+  color: var(--ink-2);
+}
+
+.about__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--sp-8);
+  padding: var(--sp-5) var(--sp-6) var(--sp-6);
+  overflow-y: auto;
+}
+
+.about h3 {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+.about section + section {
+  margin-top: var(--sp-5);
+}
+
+.about p + p {
+  margin-top: var(--sp-2);
+}
+
+.about ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.about li + li {
+  margin-top: var(--sp-1);
+}
+
+.about__side p {
+  font-size: var(--fs-sm);
+}
+
+.about__members {
+  margin-top: var(--sp-2) !important;
+  font-family: var(--font-mono);
+}
+
+.about__disclaimer {
+  padding: var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}

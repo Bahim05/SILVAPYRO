@@ -1,0 +1,117 @@
+/* Formulas (1) to (5) with live substitution, and the starting values by origin. */
+.fx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: var(--sp-6);
+}
+
+/* One formula per row: name | formula | values substituted now. */
+.fx__list {
+  display: grid;
+  grid-template-columns: 12em minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fx__item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: 4px 0;
+}
+
+.fx__item + .fx__item {
+  border-top: var(--border);
+}
+
+.fx__title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.fx__title .num {
+  color: var(--accent);
+}
+
+.fx__math {
+  line-height: 1.5;
+}
+
+.fx__math var,
+.fx__sub var {
+  font-style: italic;
+}
+
+.fx__math sub,
+.fx__sub sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.fx__sub {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+
+.fx__sub b {
+  color: var(--ink);
+  font-size: var(--fs-sm);
+}
+
+.fx__frozen {
+  color: var(--siaga-ink);
+  font-family: var(--font-ui);
+  font-weight: var(--fw-bold);
+}
+
+.fx__aside {
+  padding-left: var(--sp-5);
+  border-left: var(--border);
+}
+
+.fx__origin {
+  margin: var(--sp-2) 0 1px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.fx__origin:first-child {
+  margin-top: 0;
+}
+
+.fx__origin.is-assumed {
+  color: var(--siaga-ink);
+}
+
+.fx__assume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px var(--sp-5);
+  margin: 0;
+  font-size: var(--fs-xs);
+}
+
+.fx__assume div {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.fx__assume dt {
+  color: var(--ink-2);
+}
+
+.fx__assume dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.fx__note {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}

@@ -1,0 +1,189 @@
+/* Scenario picker, transport and the scenario timeline with numbered key moments. */
+.scen__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.scen__pick {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 38px;
+  padding: 6px var(--sp-2);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.scen__pick:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-3);
+}
+
+.scen__pick[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: var(--fw-bold);
+}
+
+.scen__key {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.scen__pick[aria-pressed='true'] .scen__key {
+  border-color: var(--accent);
+  background: var(--paper);
+  color: var(--accent);
+}
+
+.scen__transport {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.scen__transport .seg {
+  margin-left: auto;
+}
+
+/* Timeline: numbered moment flags on stems above an accent progress line; day ticks below. */
+.tl {
+  margin-top: var(--sp-4);
+}
+
+.tl__track {
+  --row: 0px; /* extra headroom when two marks share a second row */
+  position: relative;
+  height: calc(52px + var(--row));
+  margin: 0 9px;
+}
+
+.tl__track {
+  cursor: pointer;
+}
+
+/* Playhead: a short ink stroke across the line at the current time. */
+.tl__head {
+  position: absolute;
+  top: calc(22px + var(--row));
+  left: 0;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.tl__track.has-raised {
+  --row: 20px;
+}
+
+.tl__track::before,
+.tl__fill {
+  content: '';
+  position: absolute;
+  top: calc(28px + var(--row));
+  right: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.tl__fill {
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.tl__day {
+  position: absolute;
+  top: calc(25px + var(--row));
+  width: 1px;
+  height: 11px;
+  background: var(--ink-2);
+}
+
+.tl__day span {
+  position: absolute;
+  top: 13px;
+  left: 0;
+  transform: translateX(-50%);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.tl__mark {
+  position: absolute;
+  top: var(--row);
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1; /* the box is fixed, so the digit must not inherit a taller line */
+  transform: translateX(-50%);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.tl__mark::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1.5px;
+  height: 10px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.tl__mark.is-raised {
+  top: 0;
+}
+
+.tl__mark.is-raised::after {
+  height: 30px;
+}
+
+.tl__mark:hover,
+.tl__mark.is-past {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.scen__nw {
+  white-space: nowrap;
+}

@@ -1,0 +1,127 @@
+/* "Daya" tab: battery | current per status | solar and battery over time. */
+.pwr {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--sp-8);
+  height: 100%;
+  min-height: 0;
+}
+
+.pwr > section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pwr__pct {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+/* Battery drawn as a cell: outline with a terminal nub, filled to the charge left. */
+.pwr__cell {
+  position: relative;
+  height: 18px;
+  margin: var(--sp-2) 10px var(--sp-2) 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.pwr__cell::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: -7px;
+  width: 4px;
+  height: 7px;
+  border-radius: 0 2px 2px 0;
+  background: var(--ink);
+}
+
+.pwr__cell span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--aman);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.pwr__line,
+.pwr__note {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.pwr__days {
+  margin: var(--sp-1) 0;
+  font-size: var(--fs-sm);
+}
+
+.pwr__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.pwr__table th,
+.pwr__table td {
+  padding: 5px var(--sp-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pwr__table thead th {
+  color: var(--ink-2);
+  font-weight: var(--fw-medium);
+}
+
+.pwr__table th[scope='row'] {
+  text-align: left;
+}
+
+.pwr__table tbody tr {
+  border-top: var(--border);
+}
+
+.pwr__table .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.pwr__table tr.is-now {
+  background: var(--accent-tint);
+  font-weight: var(--fw-bold);
+}
+
+.pwr__formula {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.pwr__sun {
+  color: var(--ink-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.pwr__sun.is-on {
+  color: var(--aman-ink);
+}
+
+.pwr__chart {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  margin: var(--sp-2) 0 0;
+}
+
+.pwr__chart canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}

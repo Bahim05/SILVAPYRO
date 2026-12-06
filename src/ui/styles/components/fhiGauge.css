@@ -1,0 +1,168 @@
+/* Node status: vertical FHI ruler gauge, status, interval, flags and the stacked FHI parts. */
+.fhi__body {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+
+.gauge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  height: 116px;
+}
+
+.gauge__ticks {
+  position: relative;
+}
+
+.gauge__tick {
+  position: absolute;
+  right: 0;
+  width: 4px;
+  height: 1px;
+  background: var(--ink-2);
+  transform: translateY(50%);
+}
+
+.gauge__tick.is-major {
+  width: 8px;
+}
+
+.gauge__tick span {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  transform: translateY(-50%);
+}
+
+/* Zones as tints behind a level that fills from 0 in the current status color. */
+.gauge__column {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: linear-gradient(
+    to top,
+    var(--aman-tint) 0 var(--siaga-at),
+    var(--siaga-tint) var(--siaga-at) var(--darurat-at),
+    var(--darurat-tint) var(--darurat-at) 100%
+  );
+  overflow: hidden;
+}
+
+/* The fill is FHI tall and holds the three contributions stacked from the bottom
+   (w1·P_bara, w2·PDI, w3·skor ΔT), in the legend's colors. An ink line marks the level. */
+.gauge__fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  height: 0;
+  transition: height var(--dur-base) var(--ease-out);
+}
+
+.gauge__seg {
+  flex: 0 1 0;
+  min-height: 0;
+  transition: flex-grow var(--dur-base) var(--ease-out);
+}
+
+.gauge__line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: translateY(50%);
+  transition: bottom var(--dur-base) var(--ease-out);
+}
+
+.fhi__status {
+  font-size: var(--fs-lg);
+}
+
+.fhi__status .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.fhi__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
+.fhi__value .num {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.fhi__label {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.fhi__sleep {
+  margin-top: var(--sp-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.fhi__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--sp-2);
+}
+
+.parts {
+  margin-top: var(--sp-3);
+}
+
+.parts__seg--pBara {
+  background: var(--peat);
+}
+
+.parts__seg--pdi {
+  background: var(--oak);
+}
+
+.parts__seg--dT {
+  background: var(--khaki);
+}
+
+.parts__legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 0;
+}
+
+.parts__legend dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.parts__legend dd {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+.parts__swatch {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 2px;
+}

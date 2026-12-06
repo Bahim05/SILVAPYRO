@@ -1,0 +1,105 @@
+{
+  "_note": "Scenario parameters for src/core/physics/ and tools/generate_dataset.py. Time t is simulated seconds since start (day 1, 06:00). All values are simulation defaults (ASUMSI) chosen to show qualitatively correct behavior. Durations are simulated seconds.",
+  "defaults": {
+    "TairMean": 29.0, "TairAmp": 4.0,
+    "RHMean": 80.0, "RHAmp": 12.0,
+    "TsoilMean": 27.0, "SurfAmp": 8.0,
+    "D": 0.052,
+    "thetaStart": 0.72, "thetaEnd": 0.70, "tauDry_h": 999,
+    "CObase": 1.0,
+    "ember": null,
+    "coEvents": []
+  },
+  "scenarios": [
+    {
+      "id": "normal",
+      "key": "1",
+      "name": "Normal siang-malam",
+      "description": "Gambut lembap, cuaca biasa. Suhu 10 cm naik turun mengikuti matahari, suhu 30 cm hampir datar. Sistem seharusnya tetap Aman dan tidur 15 menit.",
+      "duration": 172800,
+      "params": {},
+      "expected": { "status": "Aman", "rf": "aman" },
+      "keyMoments": [{ "t": 50400, "label": "Pukul 20:00: panas siang baru sampai di 10 cm, T10 di puncak, T30 tetap datar" }]
+    },
+    {
+      "id": "terik",
+      "key": "2",
+      "name": "Terik matahari",
+      "description": "Siang sangat panas dan kering. Suhu dekat permukaan naik tajam, tetapi panasnya datang dari atas. Threshold suhu bisa salah alarm, sedangkan model seharusnya tetap menilai aman.",
+      "duration": 172800,
+      "params": { "TairMean": 32.0, "TairAmp": 5.5, "RHMean": 62.0, "RHAmp": 18.0, "SurfAmp": 16.0 },
+      "expected": { "status": "Aman", "rf": "aman", "thresholdFalseAlarm": true },
+      "keyMoments": [{ "t": 50400, "label": "Pukul 20:00: ΔT10 melewati 2 °C, T30 tetap datar" }]
+    },
+    {
+      "id": "kering",
+      "key": "3",
+      "name": "Gambut mengering",
+      "description": "Kemarau panjang. Kadar air gambut turun selama beberapa hari dan muka air tanah ikut turun. Belum ada bara, tetapi lahan makin rawan. Model seharusnya memberi kelas kering rawan dan PDI naik.",
+      "duration": 864000,
+      "params": { "TairMean": 31.5, "TairAmp": 5.0, "RHMean": 65.0, "RHAmp": 15.0, "SurfAmp": 11.0, "thetaStart": 0.62, "thetaEnd": 0.20, "tauDry_h": 96, "D": 0.06 },
+      "expected": { "status": "Aman atau Siaga (bergantung bobot awal)", "rf": "kering_rawan" },
+      "keyMoments": [{ "t": 356400, "label": "Hari ke-5 pukul 09:00: θ turun di bawah 0,35" }]
+    },
+    {
+      "id": "nonbara",
+      "key": "4",
+      "name": "Gangguan asap non-bara",
+      "description": "Asap kendaraan dan pembakaran sampah lewat beberapa kali. CO naik sebentar, tetapi suhu tanah tidak berubah. Threshold CO bisa salah alarm, sedangkan model seharusnya menilai gangguan non-bara.",
+      "duration": 172800,
+      "params": {
+        "coEvents": [
+          { "tc": 25200, "A": 35, "sigma_min": 6 },
+          { "tc": 64800, "A": 55, "sigma_min": 9 },
+          { "tc": 111600, "A": 22, "sigma_min": 4 },
+          { "tc": 151200, "A": 40, "sigma_min": 7 }
+        ]
+      },
+      "expected": { "status": "Aman", "rf": "gangguan_non_bara", "thresholdFalseAlarm": true },
+      "keyMoments": [{ "t": 64800, "label": "Pukul 00:00 hari ke-2: pulsa CO 55 ppm, suhu tanah normal" }]
+    },
+    {
+      "id": "bara",
+      "key": "5",
+      "name": "Bara bawah permukaan",
+      "description": "Bara mulai di kedalaman sekitar 60 cm dan merambat pelan mendekati pasak. Suhu 30 cm naik lebih dulu, lalu suhu 10 cm, baru CO ikut naik setelah gas menembus gambut. Sistem naik ke Siaga lalu Darurat. Siaga hanya beberapa menit: begitu AI yakin ada bara, gambut yang sudah kering (PDI tinggi) langsung mendorong FHI ke Darurat.",
+      "duration": 129600,
+      "params": {
+        "thetaStart": 0.45, "thetaEnd": 0.38, "tauDry_h": 72,
+        "ember": { "start": 21600, "z0": 0.60, "r0": 0.50, "zMin": 0.44, "v_cm_per_h": 2.0, "v_h_ratio": 1.0, "v_z_ratio": 0.8, "TEmberCore": 600, "L": 0.07, "COEmberMax": 150, "gasDelay_h": 12, "gasRamp_h": 4 }
+      },
+      "expected": { "status": "Siaga lalu Darurat", "rf": "bara" },
+      "keyMoments": [
+        { "t": 21600, "label": "Pukul 12:00: bara mulai di kedalaman 60 cm, tidak terlihat dari atas" },
+        { "t": 41400, "label": "Pukul 17:30: T30 naik lebih dulu, T10 belum berubah. AI mulai curiga: Siaga, tidur 3 menit" },
+        { "t": 61200, "label": "Pukul 23:00: panas mulai sampai di 10 cm" },
+        { "t": 72000, "label": "Pukul 02:00 hari ke-2: CO mulai naik di inlet" },
+        { "t": 79200, "label": "Pukul 04:00 hari ke-2: CO di atas 15 ppm, suhu terus naik" }
+      ]
+    },
+    {
+      "id": "bara_dekat",
+      "key": "6",
+      "name": "Bara dekat permukaan",
+      "description": "Lanjutan skenario bara: bara sudah sangat dekat pasak. Suhu melewati 125 °C sehingga DS18B20 menjenuh dan termokopel K mengambil alih pembacaan suhu tinggi.",
+      "duration": 86400,
+      "params": {
+        "thetaStart": 0.35, "thetaEnd": 0.25, "tauDry_h": 48,
+        "ember": { "start": 0, "z0": 0.42, "r0": 0.12, "zMin": 0.05, "v_cm_per_h": 3.0, "v_h_ratio": 1.0, "v_z_ratio": 1.0, "TEmberCore": 650, "L": 0.07, "COEmberMax": 180, "gasDelay_h": 0, "gasRamp_h": 0 }
+      },
+      "expected": { "status": "Darurat", "rf": "bara", "thermocoupleTakeover": true },
+      "keyMoments": [{ "t": 7200, "label": "Pukul 08:00: DS18B20 30 cm jenuh di 125 °C, termokopel di 40 cm membaca suhu di atas batas DS18B20" }]
+    }
+  ],
+  "classes": [
+    { "id": "aman", "label": "Aman" },
+    { "id": "kering_rawan", "label": "Kering rawan" },
+    { "id": "gangguan_non_bara", "label": "Gangguan non-bara" },
+    { "id": "bara", "label": "Bara" }
+  ],
+  "status": [
+    { "id": "aman", "label": "Aman", "fhiMax": 0.3, "sleep_s": 900 },
+    { "id": "siaga", "label": "Siaga", "fhiMax": 0.6, "sleep_s": 180 },
+    { "id": "darurat", "label": "Darurat", "fhiMax": 1.0, "sleep_s": 30 }
+  ]
+}

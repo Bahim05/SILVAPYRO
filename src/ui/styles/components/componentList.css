@@ -1,0 +1,94 @@
+/* Left panel: grouped component list with a live reading on sensor rows. */
+.clist__group + .clist__group {
+  margin-top: var(--sp-3);
+}
+
+.clist__group-title {
+  margin-bottom: 2px;
+  padding: 0 var(--sp-2);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.clist__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clist__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: 5px var(--sp-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.clist__item:hover {
+  background: var(--paper-3);
+}
+
+.clist__item[aria-pressed='true'] {
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: var(--fw-bold);
+}
+
+.clist__value {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  white-space: nowrap;
+}
+
+.clist__value.is-saturated {
+  color: var(--darurat-ink);
+  font-weight: var(--fw-bold);
+}
+
+.clist__value.is-saturated::after {
+  content: attr(data-flag);
+  margin-left: 4px;
+  font-family: var(--font-ui);
+}
+
+.clist__item[aria-pressed='true'] .clist__value {
+  color: var(--accent);
+}
+
+.clist__cost {
+  margin-top: var(--sp-4);
+  padding: var(--sp-3) var(--sp-2) 0;
+  border-top: var(--border);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+
+.clist__cost .num {
+  display: block;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+}
+
+.clist__hint {
+  margin: 2px var(--sp-2) var(--sp-2);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.clist__value .status-text .icon {
+  width: 13px;
+  height: 13px;
+}

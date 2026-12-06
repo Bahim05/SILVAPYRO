@@ -1,0 +1,62 @@
+/* Random Forest result: class in large type, a probability bar per class. */
+.ai__cls {
+  padding-right: var(--sp-2);
+  font-size: var(--fs-lg);
+  white-space: nowrap;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.ai__cls[data-cls='bara'] {
+  color: var(--darurat-ink);
+}
+
+.ai__probs {
+  display: grid;
+  gap: 5px;
+  margin: var(--sp-2) 0 0;
+}
+
+.ai__row {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.ai__row dt {
+  color: var(--ink-2);
+}
+
+.ai__row dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.4em;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.ai__row dd .num {
+  text-align: right;
+}
+
+.ai__row.is-top dt,
+.ai__row.is-top dd .num {
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+}
+
+.ai__row.is-top .bar__fill {
+  background: var(--ink);
+}
+
+.ai__row .bar--bara .bar__fill {
+  background: var(--darurat);
+}
+
+.ai__pb {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+}

@@ -1,0 +1,165 @@
+/*
+ * HTML labels layered over the 3D stage (CSS2DRenderer). Design values come only from
+ * tokens.css custom properties.
+ */
+.stage3d {
+  overflow: hidden;
+}
+
+.stage3d__canvas,
+.stage3d__labels {
+  position: absolute;
+  inset: 0;
+}
+
+.stage3d__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.stage3d__labels {
+  z-index: 1;
+  pointer-events: none;
+}
+/* z-index above makes the label layer its own stacking context: CSS2DRenderer writes a
+   z-index on every label, and without it those would rise above the stage overlays. */
+
+/* Depth marks of the borehole ruler: mono ink on paper, joined to the tape (square on
+   the side that meets it), so they read as part of the ruler, not as tooltips. */
+.stage3d-depth {
+  padding: 2px var(--sp-2) 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-right: 0;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 var(--fs-sm) / 1 var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  white-space: nowrap;
+}
+
+.stage3d-depth__val {
+  margin-left: var(--sp-2);
+  font-weight: var(--fw-bold);
+}
+
+.stage3d-depth__val:empty {
+  display: none;
+}
+
+.stage3d-water {
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--water);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--water-ink);
+  font: var(--fw-medium) var(--fs-sm) / 1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  white-space: nowrap;
+}
+
+.stage3d-water[hidden] {
+  display: none;
+}
+
+/* Focus label: the selected part's short name, pinned to it. */
+.stage3d-focus {
+  margin: 0 0 var(--sp-2) var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--accent);
+  font: var(--fw-medium) var(--fs-sm) / 1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+}
+
+.stage3d-focus.is-shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.stage3d-hover {
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper);
+  font: var(--fw-medium) var(--fs-sm) / 1.2 var(--font-ui);
+  white-space: nowrap;
+  box-shadow: var(--shadow-2);
+}
+
+/* Notebook tags beside the enclosure (baseline frozen, buzzer), stacked in one column. */
+.stage3d-tags {
+  display: flex;
+  transition: opacity var(--dur-base) var(--ease-out);
+  flex-direction: column;
+  gap: var(--sp-1);
+  align-items: flex-end;
+}
+
+.stage3d-tag {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 3px var(--sp-2) 3px 6px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font: var(--fw-medium) var(--fs-xs) / 1.2 var(--font-ui);
+  white-space: nowrap;
+  box-shadow: var(--shadow-1);
+}
+
+.stage3d-tags.is-quiet {
+  opacity: 0;
+}
+
+.stage3d-tag[hidden] {
+  display: none;
+}
+
+.stage3d-tag svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.stage3d-tag--frozen {
+  color: var(--ink-2);
+}
+
+.stage3d-tag--aman {
+  border-color: var(--aman);
+  color: var(--aman-ink);
+}
+
+.stage3d-tag--siaga {
+  border-color: var(--siaga);
+  color: var(--siaga-ink);
+}
+
+.stage3d-tag--darurat {
+  border-color: var(--darurat);
+  color: var(--darurat-ink);
+}
+
+.stage3d-tag--buzzer {
+  border-color: var(--darurat);
+  color: var(--darurat-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage3d-focus {
+    transition: none;
+  }
+}

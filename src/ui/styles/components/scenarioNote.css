@@ -1,0 +1,72 @@
+/* Scenario field note, top left of the stage: paper card, key number, story, moment. */
+.note {
+  width: 380px;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+}
+
+.note__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+/* Scenario key as an outlined keycap (the same key that selects it). */
+.note__key {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--accent);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  line-height: 1;
+}
+
+.note__desc {
+  margin-top: var(--sp-2);
+  color: var(--ink);
+  font-size: var(--fs-md);
+}
+
+.note__moments {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: var(--border);
+}
+
+.note__moment {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.note__moment + .note__moment {
+  margin-top: var(--sp-1);
+}
+
+.note__when {
+  color: var(--ink-2);
+  font-weight: var(--fw-bold);
+}
+
+.note__tag {
+  color: var(--accent);
+  font-weight: var(--fw-bold);
+}
+
+/* The upcoming beat is quieter than the one just passed. */
+.note__moment.is-next {
+  color: var(--ink-2);
+  font-weight: var(--fw-regular);
+}

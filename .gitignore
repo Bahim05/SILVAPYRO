@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json
+
+# Reproducible from tools/generate_dataset.py (fixed seed)
+data/dataset.csv
+
+# Local only: AI assistant instructions and a reference screenshot of another team's work
+CLAUDE.md
+.claude/
+.impeccable/
+reference/

@@ -1,0 +1,133 @@
+/*
+ * App frame: header band, three columns (components | 3D | status), bottom tab drawer under
+ * the left and centre columns. The status column runs to the bottom of the window so the
+ * scenario, FHI, AI and AI vs threshold sections all fit at 1080 px without scrolling.
+ * Grid areas are named so presentation mode can hide the left column with one rule.
+ */
+.app {
+  display: grid;
+  grid-template-columns: var(--w-left) minmax(0, 1fr) var(--w-right);
+  grid-template-rows: var(--h-header) minmax(0, 1fr) var(--h-bottom);
+  grid-template-areas:
+    'header header header'
+    'left   stage  right'
+    'bottom bottom right';
+  height: 100vh;
+  min-width: 1280px;
+}
+
+.app.is-drawer-collapsed {
+  grid-template-rows: var(--h-header) minmax(0, 1fr) var(--h-tabs);
+}
+
+.app.is-presenting {
+  grid-template-columns: 0 minmax(0, 1fr) var(--w-right-present);
+}
+
+.app.is-presenting.is-left-shown {
+  grid-template-columns: var(--w-left) minmax(0, 1fr) var(--w-right-present);
+}
+
+.region-header {
+  grid-area: header;
+}
+
+.region-left,
+.region-right {
+  min-height: 0;
+  overflow-y: auto;
+  background-color: var(--paper-2);
+}
+
+.region-left {
+  grid-area: left;
+  border-right: var(--border);
+}
+
+.region-right {
+  grid-area: right;
+  border-left: var(--border);
+}
+
+.app.is-presenting:not(.is-left-shown) .region-left {
+  visibility: hidden;
+}
+
+.region-stage {
+  grid-area: stage;
+  position: relative;
+  min-height: 0;
+  background: linear-gradient(var(--sky-top), var(--sky-bottom));
+}
+
+.region-bottom {
+  grid-area: bottom;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: var(--h-tabs) minmax(0, 1fr);
+  overflow: hidden;
+  border-top: var(--border);
+  background: var(--paper);
+}
+
+/* Presentation mode: type is 20% larger, so the status column drops what the recording does
+   not need. Scenarios switch with keys 1 to 6 and the stage note names the current one. */
+.app.is-presenting .scen__grid,
+.app.is-presenting .vs__metrics {
+  display: none;
+}
+
+/* Holds the About <dialog> (top layer); takes no grid cell. */
+.about-root {
+  display: contents;
+}
+
+/* Note in the stage when WebGL cannot start (see app/main.js). */
+.stage-fallback {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(36rem, 80%);
+  height: fit-content;
+  padding: var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* Simple first view: the component list and the AI detail sections step aside so a first-time
+   viewer sees the node, the scenario and the status. Presentation mode keeps its own rules. */
+.app.is-simple:not(.is-presenting) {
+  grid-template-columns: 0 minmax(0, 1fr) var(--w-right);
+}
+
+.app.is-simple:not(.is-presenting) .region-left,
+.app.is-simple .region-right [data-mount='ai'],
+.app.is-simple .region-right [data-mount='vs'] {
+  display: none;
+}
+
+.right-more {
+  display: none;
+}
+
+.app.is-simple .right-more {
+  display: block;
+  width: calc(100% - 2 * var(--sp-4));
+  margin: var(--sp-3) var(--sp-4) var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.app.is-simple .right-more:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}

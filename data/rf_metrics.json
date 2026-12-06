@@ -1,0 +1,145 @@
+{
+  "data": "sintetis, dibangkitkan dari model fisika simulator",
+  "bukan_hasil_uji_lapangan": true,
+  "catatan": "Diukur pada data sintetis simulator. Bukan akurasi di lapangan.",
+  "sklearn_version": "1.9.1",
+  "split": "GroupShuffleSplit per session_id, 80% train / 20% test, random_state 42",
+  "jumlah": {
+    "sesi_train": 336,
+    "sesi_test": 84,
+    "sampel_train": 444336,
+    "sampel_test": 100884
+  },
+  "random_forest": {
+    "recall_bara": 0.9994,
+    "precision_bara": 0.9957,
+    "alarm_palsu": 0.0008,
+    "waktu_deteksi": {
+      "rata_rata_menit": 254.3,
+      "median_menit": 161.3,
+      "sesi_bara": 34,
+      "sesi_terlewat": 0
+    },
+    "akurasi_4_kelas": 0.9867
+  },
+  "threshold": {
+    "aturan": "alarm jika dTmax >= 2.0 C atau CO >= 15 ppm",
+    "recall_bara": 0.944,
+    "precision_bara": 0.3915,
+    "alarm_palsu": 0.2794,
+    "waktu_deteksi": {
+      "rata_rata_menit": 289.1,
+      "median_menit": 200.2,
+      "sesi_bara": 34,
+      "sesi_terlewat": 0
+    }
+  },
+  "confusion_matrix": {
+    "kelas": [
+      "aman",
+      "kering_rawan",
+      "gangguan_non_bara",
+      "bara"
+    ],
+    "baris_label_kolom_prediksi": [
+      [
+        55090,
+        405,
+        643,
+        57
+      ],
+      [
+        201,
+        27416,
+        8,
+        13
+      ],
+      [
+        0,
+        0,
+        911,
+        0
+      ],
+      [
+        7,
+        0,
+        3,
+        16130
+      ]
+    ]
+  },
+  "per_skenario_test": {
+    "bara": {
+      "sampel": 17304,
+      "rf_prediksi_bara": 0.6582,
+      "threshold_alarm": 0.6179
+    },
+    "bara_dekat": {
+      "sampel": 4810,
+      "rf_prediksi_bara": 1.0,
+      "threshold_alarm": 1.0
+    },
+    "kering": {
+      "sampel": 38408,
+      "rf_prediksi_bara": 0.0,
+      "threshold_alarm": 0.3735
+    },
+    "nonbara": {
+      "sampel": 9610,
+      "rf_prediksi_bara": 0.0,
+      "threshold_alarm": 0.2117
+    },
+    "normal": {
+      "sampel": 15376,
+      "rf_prediksi_bara": 0.0,
+      "threshold_alarm": 0.0887
+    },
+    "terik": {
+      "sampel": 15376,
+      "rf_prediksi_bara": 0.0,
+      "threshold_alarm": 0.3686
+    }
+  },
+  "feature_importance": [
+    {
+      "fitur": "dT30",
+      "nilai": 0.2681
+    },
+    {
+      "fitur": "theta",
+      "nilai": 0.2551
+    },
+    {
+      "fitur": "CO",
+      "nilai": 0.1911
+    },
+    {
+      "fitur": "rateCO",
+      "nilai": 0.1305
+    },
+    {
+      "fitur": "PDI",
+      "nilai": 0.091
+    },
+    {
+      "fitur": "T30minusT10",
+      "nilai": 0.0266
+    },
+    {
+      "fitur": "rateT30",
+      "nilai": 0.0163
+    },
+    {
+      "fitur": "dT10",
+      "nilai": 0.0143
+    },
+    {
+      "fitur": "VPD",
+      "nilai": 0.0061
+    },
+    {
+      "fitur": "rateT10",
+      "nilai": 0.0009
+    }
+  ]
+}

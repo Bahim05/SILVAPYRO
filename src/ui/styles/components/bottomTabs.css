@@ -1,0 +1,73 @@
+/* Tab strip on a khaki band; the active tab is a paper divider tab joined to the drawer.
+   The collapse toggle sits at the right end of the band. */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 0 var(--sp-3) 0 var(--sp-4);
+  background: var(--khaki);
+}
+
+.tabs__list {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-1);
+}
+
+.tabs__tab {
+  height: calc(var(--h-tabs) - 6px);
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
+  color: var(--on-khaki);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.tabs__tab:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.tabs__tab[aria-selected='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tabs__toggle {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 32px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--on-khaki);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.tabs__toggle:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.tabs__panel {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--sp-4) var(--sp-5);
+}
+
+/* Honesty mark on the band itself: the charts are the panel most likely to be read as
+   measurements, so the band says where the numbers come from (on-khaki, always visible). */
+.tabs__note {
+  align-self: center;
+  margin-left: auto;
+  padding-right: var(--sp-4);
+  color: var(--on-khaki);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}

@@ -1,0 +1,225 @@
+/* Shared controls: icons, buttons, segmented choice, range slider, status text, flags, bars. */
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 36px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--paper-3);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: transparent;
+}
+
+.btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.btn--primary:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.btn--icon {
+  width: 36px;
+  padding: 0;
+}
+
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn--quiet:hover:not(:disabled) {
+  background: var(--accent-tint);
+}
+
+.btn--small {
+  height: 30px;
+  padding: 0 var(--sp-2);
+}
+
+/* Segmented choice (simulation speed). */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.seg__opt {
+  height: 34px;
+  padding: 0 var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.seg__opt + .seg__opt {
+  border-left: 1px solid var(--line);
+}
+
+.seg__opt:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.seg__opt[aria-checked='true'] {
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: var(--fw-bold);
+}
+
+.seg__opt:focus-visible {
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* Range slider: hairline track, accent fill up to the value, paper thumb with accent rim. */
+input[type='range'] {
+  --fill: 0%;
+  appearance: none;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 var(--fill),
+    var(--line-strong) var(--fill) 100%
+  );
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+}
+
+/* Status in words, always with its icon (never color alone). */
+.status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: var(--fw-bold);
+}
+
+.status-text--aman {
+  color: var(--aman-ink);
+}
+
+.status-text--siaga {
+  color: var(--siaga-ink);
+}
+
+.status-text--darurat {
+  color: var(--darurat-ink);
+}
+
+/* Small state flag (baseline beku, buzzer aktif). Square-cornered tag, not a pill. */
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px var(--sp-2);
+  border-radius: var(--radius-sm);
+  background: var(--well);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+.flag .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.flag--alarm {
+  background: var(--darurat-tint);
+  color: var(--darurat-ink);
+}
+
+/* Value bar 0..1 (widgets/bar.js). */
+.bar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--well);
+  overflow: hidden;
+}
+
+.bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--ink-2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+kbd {
+  font: inherit;
+}
+
+/* Keycap: names a keyboard shortcut next to the control it triggers. */
+.keycap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  padding: 0 4px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font: var(--fw-medium) var(--fs-xs) / 1.5 var(--font-mono);
+}
+
+.seg--small .seg__opt {
+  height: 24px;
+  font-size: var(--fs-sm);
+}

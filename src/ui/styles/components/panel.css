@@ -1,0 +1,53 @@
+/* Side panel sections: hairline separated, each titled by a specimen label. */
+.panel {
+  padding: var(--sp-4);
+}
+
+.region-right > div + div {
+  border-top: var(--border);
+}
+
+.panel__title {
+  margin-bottom: var(--sp-3);
+}
+
+/* Title row with one quiet action on the right (e.g. "Lihat rumus"). */
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -7px calc(-1 * var(--sp-2)) var(--sp-2) 0;
+}
+
+.panel__head .panel__title {
+  margin: 0;
+}
+
+.panel__aside {
+  padding-right: var(--sp-2);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+
+/* Head rows without a button still need the 30 px button height for the same rhythm. */
+.panel__head:not(:has(.btn)) {
+  min-height: 30px;
+}
+
+/* Areas that arrive in a later phase: a recessed well, never a dashed outline. */
+.placeholder {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: center;
+  height: 100%;
+  min-height: 96px;
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--well);
+}
+
+.placeholder__text {
+  max-width: 48ch;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}

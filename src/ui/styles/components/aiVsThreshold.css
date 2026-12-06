@@ -1,0 +1,180 @@
+/* RF vs threshold on the same cycle, judged against the simulation's hidden truth. */
+.vs__truth {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.vs__truth b {
+  color: var(--ink);
+}
+
+.vs__truth b.is-ember {
+  color: var(--darurat-ink);
+}
+
+.vs__rows {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-md);
+}
+
+/* Name | verdict | judgement on one line; the threshold rule underneath, full width.
+   The row that is wrong right now is tinted (false alarm red, not yet detected amber). */
+.vs__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 2px var(--sp-2);
+  margin: 0 calc(-1 * var(--sp-2));
+  padding: var(--sp-2);
+  border-top: var(--border);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.vs__row.is-false {
+  border-top-color: transparent;
+  background: var(--darurat-tint);
+}
+
+.vs__row.is-miss {
+  border-top-color: transparent;
+  background: var(--siaga-tint);
+}
+
+.vs__row.is-false + .vs__row,
+.vs__row.is-miss + .vs__row {
+  border-top-color: transparent;
+}
+
+.vs__row dt {
+  font-weight: var(--fw-bold);
+}
+
+.vs__row dd {
+  margin: 0;
+}
+
+.vs__rule {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.vs__verdict {
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+.vs__verdict.is-alarm {
+  color: var(--darurat-ink);
+  font-weight: var(--fw-bold);
+}
+
+.judge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.judge .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.judge--ok {
+  background: var(--aman-tint);
+  color: var(--aman-ink);
+}
+
+/* Inside a tinted row the tag drops its own fill and keeps the ink. */
+.judge--false {
+  color: var(--darurat-ink);
+}
+
+.judge--miss {
+  color: var(--siaga-ink);
+}
+
+.vs__tally {
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: var(--border);
+}
+
+.vs__tally-title {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* Two counts side by side, large: RF against threshold is the comparison to remember. */
+.vs__counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  margin: 2px 0 0;
+}
+
+.vs__counts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.vs__counts dt {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.vs__counts dd {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.vs__metrics {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.vs__metrics summary {
+  width: fit-content;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.vs__mtable {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+}
+
+.vs__mtable th,
+.vs__mtable td {
+  padding: 3px 0;
+  text-align: right;
+}
+
+.vs__mtable th {
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-weight: var(--fw-medium);
+}
+
+.vs__mtable th[scope='row'] {
+  text-align: left;
+  font-weight: var(--fw-regular);
+}
+
+.vs__note {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
